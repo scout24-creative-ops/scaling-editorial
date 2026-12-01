@@ -35,6 +35,33 @@ class ArticleHTML(unittest.TestCase):
         self.assertEqual(result['checkedHeadings'], 5)
         self.assertEqual(result['checkedImages'], 3)
 
+    def test_body_bullets_require_marker_spacing_and_each_item_typography(self):
+        def with_list(markup):
+            return article().replace('<p>Einordnung.</p>', '<p>Einordnung.</p>' + markup)
+        broken = with_list('<ul class="font-body-large-regular"><li>Eine Frage?</li></ul>')
+        self.assertEqual({e['code'] for e in guard.check(broken)['errors']},
+                         {'bullet-list-classes', 'bullet-item-typography'})
+        good = with_list('<ul class="font-body-large-regular list-bullet margin-bottom-m palm-margin-bottom-l">'
+                         '<li class="font-body-large-regular">Eine Frage?</li>'
+                         '<li class="font-body-large-regular"><strong>Noch eine?</strong></li></ul>')
+        self.assertTrue(guard.check(good)['ok'])
+        for css in ('list-bullet', 'margin-bottom-m', 'palm-margin-bottom-l'):
+            self.assertFalse(guard.check(good.replace(' ' + css + '"', '"').replace(' ' + css + ' ', ' '))['ok'])
+        self.assertFalse(guard.check(good.replace('class="font-body-large-regular"><strong>', '><strong>'))['ok'])
+        self.assertFalse(guard.check(good.replace('Eine Frage?', 'Andere Frage?'), expected_html=good)['ok'])
+        self.assertFalse(guard.check(good.replace('class="font-body-large-regular"><strong>', '><strong>'),
+                                     baseline_html=broken, expected_html=good)['ok'])
+        self.assertTrue(guard.check(broken, baseline_html=broken)['ok'])
+
+    def test_ordered_lists_and_non_body_lists_need_no_bullet_styling(self):
+        markup = ('<ol><li>Ein Schritt</li></ol>'
+                  '<aside class="lpb-editorial-article__sources"><ul><li>Eine Quelle</li></ul></aside>'
+                  '<template><ul><li>Inert</li></ul></template>')
+        html = article().replace('<p>Einordnung.</p>', '<p>Einordnung.</p>' + markup)
+        html = html.replace('<h2>Weiterlesen</h2>', '<h2>Weiterlesen</h2><ul><li>Teaser</li></ul>')
+        self.assertTrue(guard.check(html, expected_html=html)['ok'])
+        self.assertEqual(guard.check(html)['checkedLists'], 1)
+
     def test_one_h1_and_heading_order(self):
         for html in (article().replace('<h1>', '<h2>').replace('</h1>', '</h2>'),
                      article().replace('</header>', '<h1>Zweite</h1></header>'),
@@ -92,6 +119,22 @@ class ArticleHTML(unittest.TestCase):
         self.assertEqual(result['signature']['headings'][0]['text'], 'Eine belegte Nachricht')
         bad_dialog = dialog.replace('width="240"', 'width="0"')
         self.assertFalse(guard.check(article().replace('</header>', '</header>' + bad_dialog))['ok'])
+
+    def test_editorial_team_byline_has_no_personal_profile_or_dialog(self):
+        library = (SCRIPT.parents[1] / 'references/component-library.html').read_text()
+        name = 'scaling-editorial-author-editorial-team'
+        byline = library.split(f'<!-- LP_COMPONENT_START: {name} -->')[1].split(f'<!-- LP_COMPONENT_END: {name} -->')[0]
+        self.assertIn('data-lpb-author-id="immoscout24-redaktion"', byline)
+        self.assertIn('data-lpb-author-status="assigned"', byline)
+        self.assertIn('<span>ImmoScout24 Redaktion</span>', byline)
+        for tag in ('<img', '<a ', '<dialog', '<button'):
+            self.assertNotIn(tag, byline)
+        byline = byline.replace('{{VERIFIED_ARTICLE_DATE_MARKUP}}', 'Veröffentlicht: <time datetime="2026-12-01">01.12.2026</time>')
+        byline = byline.replace('{{VERIFIED_READING_TIME_TEXT}}', 'Lesezeit: 3 Minuten')
+        html = article().replace('<img class="avatar" src="https://example.org/author.png" alt="Julia Walter" width="240" height="240" loading="lazy">', byline)
+        result = guard.check(html, expected_html=html)
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(result['checkedImages'], 2)
 
     def test_unrelated_page_heading_does_not_pollute_article_check(self):
         self.assertTrue(guard.check('<nav><h2>Navigation</h2></nav>' + article())['ok'])

@@ -9,6 +9,8 @@ Prüfe neue und ausdrücklich vollständig überarbeitete Artikelseiten vor dem 
 - Verwende für Titelbild und informative Bilder im Artikelkörper aussagekräftige übergebene Alttexte. Fehlenden Kontext gezielt klären, keine Bildbeschreibung erfinden. Leeres `alt` bei redundanten/dekorativen Sidebar-Bildern ist zulässig. Für ein ausdrücklich bestätigtes dekoratives Bild im Artikelkörper darf seine exakte bestehende URL mit `--decorative-image-src` übergeben werden; diese Ausnahme gilt nie für das Titelbild. Keine neuen HTML-Attribute zur Umgehung einführen.
 - Das Titelbild in der bestehenden Artikel-Bildfigur erhält `loading="eager" fetchpriority="high"`. Alle anderen Bilder der aktuellen Artikelkomposition bleiben `loading="lazy"`. Priorisiere nicht sämtliche Bilder. Keine Head-Preloads, neuen Bildquellen, Layout-/CSS- oder Frontend-Änderungen daraus ableiten.
 
+- Redaktionelle Aufzählungen im Artikelkörper: Nach der Listenregel in [portal-ux.md](portal-ux.md) am `ul` Marker und beide Abstandsklassen setzen und jeden direkten `li` mit Fließtext-Typografie versehen. Der Check meldet fehlende Klassen vor dem Speichern und vergleicht Listenstruktur, Klassen und Text beim Rücklesen. Quellen und Sidebar sind ausgenommen; `ol` bleibt nummeriert und braucht keine Bullet-Klassen.
+
 ## Aufruf und Rücklesen
 
 Vorprüfung:
@@ -38,4 +40,4 @@ Unveränderte bestehende Einzelbefunde erscheinen dann als `warnings`; neue oder
 
 ## Aussagegrenzen
 
-Der Helfer liest nur lokale HTML-Dateien und verändert nichts. Er prüft Überschriftenfolge, nicht leere redaktionelle Alttexte, deklarierte Bildabmessungen, Ladeattribute und deren Erhalt beim Rücklesen. Ob eine Bildbeschreibung inhaltlich stimmt, bleibt menschlich beziehungsweise anhand des bestätigten Bildkontexts zu prüfen. Kein Nachweis für echte Dateimaße, Hosting, Dateigröße, Bildqualität, Browserdarstellung, LCP, Veröffentlichung, Metatags, strukturierte Daten oder Indexierung. Kein zusätzliches Seitenlayout, keine neuen Artikelregeln und keine Veröffentlichung sind damit beauftragt.
+Der Helfer liest nur lokale HTML-Dateien und verändert nichts. Er prüft Überschriftenfolge, nicht leere redaktionelle Alttexte, deklarierte Bildabmessungen, Ladeattribute, die Klassen redaktioneller Aufzählungen und deren Erhalt beim Rücklesen. Ob eine Bildbeschreibung inhaltlich stimmt, bleibt menschlich beziehungsweise anhand des bestätigten Bildkontexts zu prüfen. Kein Nachweis für echte Dateimaße, Hosting, Dateigröße, Bildqualität, Browserdarstellung, LCP, Veröffentlichung, Metatags, strukturierte Daten oder Indexierung. Kein zusätzliches Seitenlayout, keine neuen Artikelregeln und keine Veröffentlichung sind damit beauftragt.
