@@ -1,6 +1,6 @@
 # Autoren-Overlay – aktueller Magazinstandard
 
-Stand: 20.11.2026. **Der Rollout auf alle acht erfassten Magazinartikel ist ausdrücklich beauftragt und umgesetzt.** Für neue Magazinartikel gilt nach bestätigter Autorinnenwahl dieser Overlay-Standard. Bestehende Overlays bei Teiländerungen erhalten. Keine Veröffentlichung und keine Migration anderer Sites.
+Stand: 20.11.2026. **Der Rollout auf alle acht erfassten Magazinartikel ist ausdrücklich beauftragt und umgesetzt.** Für neue Magazinartikel gilt dieser Overlay-Standard bei Auswahl von Inga oder Julia. ImmoScout24 Redaktion nutzt stattdessen die statische Team-Autorenzeile aus der Komponentenbibliothek, ohne Porträt, Button, Dialog oder Profil-Link. Bestehende Overlays bei Teiländerungen erhalten. Keine Veröffentlichung und keine Migration anderer Sites.
 
 ## Einsatz und Voraussetzungen
 
@@ -9,7 +9,7 @@ Stand: 20.11.2026. **Der Rollout auf alle acht erfassten Magazinartikel ist ausd
 Vor dem ersten CMS-Einbau müssen alle Voraussetzungen nachgewiesen sein:
 
 1. Die zentrale Bridge und Runtime mit dieser Komponente wurden separat zur Auslieferung freigegeben und ihre Verfügbarkeit im tatsächlichen Magazin-Renderer geprüft. Ein privater Entwicklungsstand, eine Skillinstallation oder funktionierende isolierte Vorschau beweist das nicht. Der tatsächliche Renderer muss dialog, hidden, IDs und aria-/data-Attribute erhalten.
-2. Portrait, Name und Rolle stammen aus der zentralen Autorenliste; die Autorin ist für den Artikel bestätigt. Inga Ervig und Julia Walter bleiben die einzigen wählbaren Autorinnen. Für Julia und Inga die registrierten quadratischen WebPs verwenden; der sichtbare Kreis bleibt erhalten.
+2. Portrait, Name und Rolle stammen aus der zentralen Autorenliste; die Autorin ist für den Artikel bestätigt. Inga Ervig und Julia Walter bleiben die einzigen Personen mit diesem Overlay. Für Julia und Inga die registrierten quadratischen WebPs verwenden; der sichtbare Kreis bleibt erhalten.
 3. Eine vom Nutzer bestätigte Kurzvorstellung liegt für genau diese Autorin vor. Fehlt sie, gezielt nach dem Text fragen. Keine Biografie aus Namen, Artikeltexten oder externen Profilen ableiten, keine Recherche starten und keine persönlichen Angaben erfinden. Ein bereits bestätigter gespeicherter Text muss bei Folgeaufträgen nicht neu erfragt werden.
 4. Der konkrete Auftrag bezeichnet das einzelne CMS-Ziel eindeutig. Zunächst nur eine ausdrücklich beauftragte Testseite anpassen, vollständig zurücklesen und auf Desktop und schmalem Display prüfen. Weitere Artikel erst nach gesondertem Rolloutauftrag. Vorher bestehende ID, Site, Slug, Autorinnenzuordnung, Datum, Lesezeit und den gesamten restlichen Inhalt erhalten.
 

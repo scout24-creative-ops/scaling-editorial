@@ -131,7 +131,7 @@ Compatibility-only Embedded Component. Do not render it in the current UX articl
 
 ## Optional author overlay preparation
 
-After the approved Magazine rollout on 20.11.2026, scaling-editorial-author-dialog is the active author component for new Magazine articles. Read author-dialog.md for the confirmed Wiki descriptions, portraits and LinkedIn text links. Preserve the component during unrelated edits; do not restore the test biography or old Julia surname. It changes only the name interaction, not article order, typography, image, sidebar or terminal spacing. No page script, arbitrary dialog or automatic rollout is allowed.
+After the approved Magazine rollout on 20.11.2026, scaling-editorial-author-dialog is the active author component for new Magazine articles assigned to Inga Ervig or Julia Walter. For an explicit ImmoScout24 Redaktion assignment, replace only the article metadata author block with the static `scaling-editorial-author-editorial-team` library block (no portrait or profile link). Read author-dialog.md for the confirmed Wiki descriptions, portraits and LinkedIn text links. Preserve the component during unrelated edits; do not restore the test biography or old Julia surname. It changes only the name interaction, not article order, typography, image, sidebar or terminal spacing. No page script, arbitrary dialog or automatic rollout is allowed.
 
 ## Aktueller Magazin-Bildstandard (25.11.2026)
 

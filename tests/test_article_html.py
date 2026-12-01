@@ -93,6 +93,22 @@ class ArticleHTML(unittest.TestCase):
         bad_dialog = dialog.replace('width="240"', 'width="0"')
         self.assertFalse(guard.check(article().replace('</header>', '</header>' + bad_dialog))['ok'])
 
+    def test_editorial_team_byline_has_no_personal_profile_or_dialog(self):
+        library = (SCRIPT.parents[1] / 'references/component-library.html').read_text()
+        name = 'scaling-editorial-author-editorial-team'
+        byline = library.split(f'<!-- LP_COMPONENT_START: {name} -->')[1].split(f'<!-- LP_COMPONENT_END: {name} -->')[0]
+        self.assertIn('data-lpb-author-id="immoscout24-redaktion"', byline)
+        self.assertIn('data-lpb-author-status="assigned"', byline)
+        self.assertIn('<span>ImmoScout24 Redaktion</span>', byline)
+        for tag in ('<img', '<a ', '<dialog', '<button'):
+            self.assertNotIn(tag, byline)
+        byline = byline.replace('{{VERIFIED_ARTICLE_DATE_MARKUP}}', 'Veröffentlicht: <time datetime="2026-12-01">01.12.2026</time>')
+        byline = byline.replace('{{VERIFIED_READING_TIME_TEXT}}', 'Lesezeit: 3 Minuten')
+        html = article().replace('<img class="avatar" src="https://example.org/author.png" alt="Julia Walter" width="240" height="240" loading="lazy">', byline)
+        result = guard.check(html, expected_html=html)
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(result['checkedImages'], 2)
+
     def test_unrelated_page_heading_does_not_pollute_article_check(self):
         self.assertTrue(guard.check('<nav><h2>Navigation</h2></nav>' + article())['ok'])
 
