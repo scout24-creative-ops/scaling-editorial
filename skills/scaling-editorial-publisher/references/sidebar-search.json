@@ -1,0 +1,46 @@
+{
+  "kaufen": [
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/bayern/muenchen/immobilie-kaufen",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/063b6558950564d1ec7cccae1d4beaf4_scaling-editorial-mietwohnung-1276002059-kompakt-v02.webp",
+      "title": "Immobilien in München"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/hamburg/hamburg/immobilie-kaufen",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/01458a28d8fbfb2522d15ac042fec612_scaling-editorial-mietwohnung-1276006001-kompakt-v02.webp",
+      "title": "Immobilien in Hamburg"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/berlin/berlin/immobilie-kaufen",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/9d44d5aa6e534fad02c0a96776f5ef24_scaling-editorial-mietwohnung-1276003001-kompakt-v02.webp",
+      "title": "Immobilien in Berlin"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/niedersachsen/hannover/immobilie-kaufen",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/9c3ce4f17aab9c8f0c16e91a38c9fe6c_scaling-editorial-mietwohnung-1276009017-kompakt-v02.webp",
+      "title": "Immobilien in Hannover"
+    }
+  ],
+  "mieten": [
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/bayern/muenchen/wohnung-mieten",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/063b6558950564d1ec7cccae1d4beaf4_scaling-editorial-mietwohnung-1276002059-kompakt-v02.webp",
+      "title": "Mietwohnungen in München"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/hamburg/hamburg/wohnung-mieten",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/01458a28d8fbfb2522d15ac042fec612_scaling-editorial-mietwohnung-1276006001-kompakt-v02.webp",
+      "title": "Mietwohnungen in Hamburg"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/berlin/berlin/wohnung-mieten",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/9d44d5aa6e534fad02c0a96776f5ef24_scaling-editorial-mietwohnung-1276003001-kompakt-v02.webp",
+      "title": "Mietwohnungen in Berlin"
+    },
+    {
+      "url": "https://www.immobilienscout24.de/Suche/de/niedersachsen/hannover/wohnung-mieten",
+      "image": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/9c3ce4f17aab9c8f0c16e91a38c9fe6c_scaling-editorial-mietwohnung-1276009017-kompakt-v02.webp",
+      "title": "Mietwohnungen in Hannover"
+    }
+  ]
+}
