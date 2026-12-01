@@ -38,8 +38,8 @@
           "mode": "100644"
         },
         "references/output-contract.md": {
-          "sha256": "beb5fc4d0a84b5d5103bbb6d05e502eaba315f4c1d01b87e6bad6d94d924b3b7",
-          "bytes": 15077,
+          "sha256": "3619a8dee7d89220c4e93e68bcd7922fbc4dae3f83a400ce99bef36bfd3bec3b",
+          "bytes": 15242,
           "mode": "100644"
         },
         "scripts/write_package.py": {
@@ -183,8 +183,8 @@
       "requires_skills": [],
       "files": {
         "SKILL.md": {
-          "sha256": "36169296cb97315c80b60041d5ef0354a9f8f83959f23cdc17a9639e7d8b8817",
-          "bytes": 22919,
+          "sha256": "dec7b4b95f2d93ab7424a9d6d51f796248855f061970157f3fa6757212c8bf8b",
+          "bytes": 23202,
           "mode": "100644"
         },
         "agents/openai.yaml": {
@@ -213,8 +213,8 @@
           "mode": "100644"
         },
         "references/contentful-integration.md": {
-          "sha256": "139aa657784c2b382092a9b6b930732ecb582a0bec5b835b648785504e1782bf",
-          "bytes": 10215,
+          "sha256": "e3aefe77429a10b287ec4b174f8fb24e3773ea28589b278f486943d3912ca90e",
+          "bytes": 10266,
           "mode": "100644"
         },
         "references/editorial-policy.md": {
@@ -230,6 +230,11 @@
         "references/image-roles.md": {
           "sha256": "5763527db19a59cdbed3c3610489ed7444bf90002caea31ee16d669558982c06",
           "bytes": 3463,
+          "mode": "100644"
+        },
+        "references/magazine-article-routes.md": {
+          "sha256": "c446b43a443539dd044d0d629d6deadaf72e6f41ed706735002856cc5ca109f0",
+          "bytes": 3092,
           "mode": "100644"
         },
         "references/magazine-draft-gate.md": {
@@ -253,8 +258,8 @@
           "mode": "100644"
         },
         "references/publisher-contract.md": {
-          "sha256": "29b8eb3eea34f287a278016635d6784f9b838be8f783ec3b4373ab0fb5c8daf8",
-          "bytes": 14207,
+          "sha256": "197e0111be36df7cb24f8fd1096f8a927b72edac6c8002c2e982fbc47fea0a0a",
+          "bytes": 14310,
           "mode": "100644"
         },
         "references/required-inputs-and-placement.md": {
@@ -300,6 +305,11 @@
         "scripts/check_source_links.py": {
           "sha256": "75e156fa4c7128a2fe935cb655676fa88452bcd3403e3d81ff404f968b966e38",
           "bytes": 4144,
+          "mode": "100644"
+        },
+        "scripts/resolve_magazine_article_route.py": {
+          "sha256": "384989e0215e2e69252f51e281d79307b3bda3dcadee96d472eaab6e3926aeec",
+          "bytes": 2588,
           "mode": "100644"
         }
       }

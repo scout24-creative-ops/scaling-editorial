@@ -26,7 +26,7 @@ Direkt unter `# Article Package` steht dieser kompakte Bullet-Block; ersetze die
 - **Rubrik:** [aus dem Story Package]
 - **Themen-Tags:** [aus dem Story Package oder „keine angegeben“]
 - **Platzierung:** Erster großer Teaser auf der passenden Rubrikübersicht.
-- **Slug-Vorschlag:** [kurzer thematisch passender Vorschlag; vom Editorial Publisher zu prüfen]
+- **Slug-Vorschlag:** [kurzer thematisch passender Artikelname in Kleinbuchstaben mit Bindestrichen, z. B. `stellplatz-beim-wohnungskauf`; ein Segment, ohne Unterverzeichnis, Schrägstriche oder Domain. Den vollständigen Pfad legt der Editorial Publisher fest.]
 - **Autor:** [vorgegeben oder „noch festzulegen“]
 - **Rolle:** [vorgegeben oder „noch festzulegen“]
 - **Veröffentlichungsdatum:** [ausdrücklich vorgegeben oder „noch festzulegen“]
