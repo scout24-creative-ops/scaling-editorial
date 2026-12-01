@@ -35,6 +35,33 @@ class ArticleHTML(unittest.TestCase):
         self.assertEqual(result['checkedHeadings'], 5)
         self.assertEqual(result['checkedImages'], 3)
 
+    def test_body_bullets_require_marker_spacing_and_each_item_typography(self):
+        def with_list(markup):
+            return article().replace('<p>Einordnung.</p>', '<p>Einordnung.</p>' + markup)
+        broken = with_list('<ul class="font-body-large-regular"><li>Eine Frage?</li></ul>')
+        self.assertEqual({e['code'] for e in guard.check(broken)['errors']},
+                         {'bullet-list-classes', 'bullet-item-typography'})
+        good = with_list('<ul class="font-body-large-regular list-bullet margin-bottom-m palm-margin-bottom-l">'
+                         '<li class="font-body-large-regular">Eine Frage?</li>'
+                         '<li class="font-body-large-regular"><strong>Noch eine?</strong></li></ul>')
+        self.assertTrue(guard.check(good)['ok'])
+        for css in ('list-bullet', 'margin-bottom-m', 'palm-margin-bottom-l'):
+            self.assertFalse(guard.check(good.replace(' ' + css + '"', '"').replace(' ' + css + ' ', ' '))['ok'])
+        self.assertFalse(guard.check(good.replace('class="font-body-large-regular"><strong>', '><strong>'))['ok'])
+        self.assertFalse(guard.check(good.replace('Eine Frage?', 'Andere Frage?'), expected_html=good)['ok'])
+        self.assertFalse(guard.check(good.replace('class="font-body-large-regular"><strong>', '><strong>'),
+                                     baseline_html=broken, expected_html=good)['ok'])
+        self.assertTrue(guard.check(broken, baseline_html=broken)['ok'])
+
+    def test_ordered_lists_and_non_body_lists_need_no_bullet_styling(self):
+        markup = ('<ol><li>Ein Schritt</li></ol>'
+                  '<aside class="lpb-editorial-article__sources"><ul><li>Eine Quelle</li></ul></aside>'
+                  '<template><ul><li>Inert</li></ul></template>')
+        html = article().replace('<p>Einordnung.</p>', '<p>Einordnung.</p>' + markup)
+        html = html.replace('<h2>Weiterlesen</h2>', '<h2>Weiterlesen</h2><ul><li>Teaser</li></ul>')
+        self.assertTrue(guard.check(html, expected_html=html)['ok'])
+        self.assertEqual(guard.check(html)['checkedLists'], 1)
+
     def test_one_h1_and_heading_order(self):
         for html in (article().replace('<h1>', '<h2>').replace('</h1>', '</h2>'),
                      article().replace('</header>', '<h1>Zweite</h1></header>'),

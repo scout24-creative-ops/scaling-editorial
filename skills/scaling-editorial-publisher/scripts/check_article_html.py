@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only article heading/image checks; no network, CMS writes or SEO-tag audit."""
+"""Read-only article heading, image and list checks; no network, CMS writes or SEO-tag audit."""
 import argparse
 from collections import Counter
 from html.parser import HTMLParser
@@ -9,6 +9,9 @@ from pathlib import Path
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'param', 'source', 'track', 'wbr'}
 IGNORED = {'script', 'style', 'template', 'noscript'}
+BULLET_CLASSES = {'list-bullet', 'margin-bottom-m', 'palm-margin-bottom-l'}
+ITEM_FONT = 'font-body-large-regular'
+OUTSIDE_BODY_LISTS = {'lpb-editorial-article__sources', 'lpb-editorial-article__sources-list'}
 IMAGE_KEYS = ('src', 'alt', 'width', 'height', 'loading', 'fetchpriority')
 
 
@@ -16,6 +19,7 @@ class Article(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.headings, self.images = [], [], []
+        self.lists, self.open_lists, self.open_items = [], {}, {}
         self.roots = self.articles = 0
 
     def handle_starttag(self, tag, attrs):
@@ -27,6 +31,17 @@ class Article(HTMLParser):
             self.roots += 'lpb-editorial-ux--article' in classes
             self.articles += 'lpb-editorial-article' in classes
             inside = 'lpb-editorial-ux--article' in parents
+            body_list_scope = (inside and 'lpb-editorial-article' in parents
+                               and 'lpb-editorial-article__body' in parents
+                               and not OUTSIDE_BODY_LISTS.intersection(parents | classes))
+            if body_list_scope and tag in ('ul', 'ol'):
+                record = {'tag': tag, 'classes': sorted(classes), 'items': []}
+                self.lists.append(record)
+                self.open_lists[len(self.stack)] = record
+            if body_list_scope and tag == 'li' and len(self.stack) - 1 in self.open_lists:
+                item = {'classes': sorted(classes), 'text': ''}
+                self.open_lists[len(self.stack) - 1]['items'].append(item)
+                self.open_items[len(self.stack)] = item
             if inside and tag == 'img':
                 self.images.append({
                     'attrs': d,
@@ -51,10 +66,16 @@ class Article(HTMLParser):
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
+                for depth in range(i, len(self.stack)):
+                    self.open_lists.pop(depth, None)
+                    self.open_items.pop(depth, None)
                 del self.stack[i:]
                 return
 
     def handle_data(self, data):
+        if self.open_items and not any(t in IGNORED for t, _ in self.stack):
+            for item in self.open_items.values():
+                item['text'] += data
         if (self.headings and any(t in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6')
                                   for t, _ in self.stack)
                 and any('lpb-editorial-article' in a.get('class', '').split()
@@ -114,7 +135,15 @@ def inspect(html, decorative_image_srcs):
                   [i, src, a.get('fetchpriority')])
         if not im['hero'] and a.get('fetchpriority') == 'high':
             issue('other-priority', 'Reserve high image priority for the title image.', [i, src])
-    signature = {'headings': p.headings,
+    for i, lst in enumerate(p.lists):
+        missing = sorted(BULLET_CLASSES.difference(lst['classes']))
+        if lst['tag'] == 'ul' and missing:
+            issue('bullet-list-classes', 'Use all required bullet and spacing classes.', [i, missing])
+        for j, item in enumerate(lst['items']):
+            item['text'] = ' '.join(item['text'].split())
+            if lst['tag'] == 'ul' and ITEM_FONT not in item['classes']:
+                issue('bullet-item-typography', f'Require {ITEM_FONT} on every direct bullet item.', [i, j])
+    signature = {'headings': p.headings, 'lists': p.lists,
                  'images': [[im['hero'], im['body'], *[im['attrs'].get(k) for k in IMAGE_KEYS]]
                             for im in p.images]}
     return issues, signature
@@ -141,9 +170,10 @@ def check(html, *, expected_html=None, baseline_html=None, decorative_image_srcs
         if not expected['ok']:
             errors.append({'code': 'invalid-preflight', 'detail': 'Expected HTML failed its own preflight.'})
         if signature != expected['signature']:
-            errors.append({'code': 'readback', 'detail': 'Saved headings or image attributes differ from validated input.'})
+            errors.append({'code': 'readback', 'detail': 'Saved headings, image attributes or body lists differ from validated input.'})
     return {'ok': not errors, 'checkedImages': len(signature['images']),
-            'checkedHeadings': len(signature['headings']), 'errors': errors,
+            'checkedHeadings': len(signature['headings']), 'checkedLists': len(signature['lists']),
+            'errors': errors,
             'warnings': warnings, 'signature': signature}
 
 
