@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-01",
+  "snapshot_date": "2026-12-03",
   "skills": {
     "scaling-editorial-article-writer": {
       "requires_skills": [
@@ -183,8 +183,8 @@
       "requires_skills": [],
       "files": {
         "SKILL.md": {
-          "sha256": "dec7b4b95f2d93ab7424a9d6d51f796248855f061970157f3fa6757212c8bf8b",
-          "bytes": 23202,
+          "sha256": "f6aae47b9a1611983b81ce4412274c57104572bf0b67f978d57d7ff79e1607ca",
+          "bytes": 23165,
           "mode": "100644"
         },
         "agents/openai.yaml": {
@@ -208,8 +208,8 @@
           "mode": "100644"
         },
         "references/component-library.html": {
-          "sha256": "1856f0a0eaf04d65578f8b395b14f51b0e5b3dd33bf5a7406ff396fc12352396",
-          "bytes": 84006,
+          "sha256": "989721192fa4eac10a9d1c7a0a97ce8dedcdd8aedbe52b3d3666ee9b1b5d9d2d",
+          "bytes": 82990,
           "mode": "100644"
         },
         "references/contentful-integration.md": {
@@ -228,8 +228,8 @@
           "mode": "100644"
         },
         "references/image-roles.md": {
-          "sha256": "5763527db19a59cdbed3c3610489ed7444bf90002caea31ee16d669558982c06",
-          "bytes": 3463,
+          "sha256": "f964614041ffcf1e58337f43c995c9dee75de09a94467a52417a65ab7a881008",
+          "bytes": 3526,
           "mode": "100644"
         },
         "references/magazine-article-routes.md": {
@@ -243,8 +243,8 @@
           "mode": "100644"
         },
         "references/news-selection.md": {
-          "sha256": "ba34bf17cd037353b53279dd46304c2a0985c1b9b26962a35e5c6f73e53e096c",
-          "bytes": 11477,
+          "sha256": "1a2bf098fd545dd8b8914ecbb17fca0ab12ed6aef00334d63df9f9a9be148f8c",
+          "bytes": 11575,
           "mode": "100644"
         },
         "references/portal-config.json": {
@@ -253,8 +253,8 @@
           "mode": "100644"
         },
         "references/portal-ux.md": {
-          "sha256": "107e8d0ff68e4d38cd361407eb56166fd0f28ffe4fcc5b07574661d46cdaf850",
-          "bytes": 30761,
+          "sha256": "76e78b7537de3647d766d071d0f1f81bcf1133f5d1ffeaceb30e3c2c71220958",
+          "bytes": 30786,
           "mode": "100644"
         },
         "references/publisher-contract.md": {
@@ -268,8 +268,8 @@
           "mode": "100644"
         },
         "references/setup-check.md": {
-          "sha256": "27fbeed0c7210587c0f898d2713eb380c578fa99481d7d9a785eb352a76ad5fb",
-          "bytes": 17076,
+          "sha256": "e305f2ab2d88301a26191669ee8a74645ca761ed88874b5f946550d707ccd21c",
+          "bytes": 17074,
           "mode": "100644"
         },
         "references/sidebar-search.json": {
