@@ -10,7 +10,7 @@ description: Schreibt journalistische Scaling-Editorial-Artikelentwürfe mit Hea
 
 ## Reiner Lesetest: `REQUIREMENTS_TEST`
 
-Wähle diesen Modus nur bei ausdrücklichem Lesetest der Article Writer Requirements. Er hat Vorrang vor den Produktions- und Paketregeln. In allen anderen Modi bleibt Scout Wiki für den Writer gesperrt.
+Wähle diesen Modus nur bei ausdrücklichem Lesetest der Article Writer Requirements. Er hat Vorrang vor den Produktions- und Paketregeln. Scout Wiki ist ausschließlich in `REQUIREMENTS_TEST` und `REQUIREMENTS_WRITE_TEST` für die jeweils fest zugeordneten Seiten zulässig; im regulären Schreibablauf bleibt es gesperrt.
 
 1. Ist keine eindeutige Autorin genannt, frage ausschließlich: „Für welche Autorin soll ich die Requirements prüfen: Julia Walter oder Inga Ervig?“ Warte auf die Antwort, bevor du Scout Wiki aufrufst. Bei einem anderen Namen benenne, dass dafür kein Testprofil hinterlegt ist.
 2. Lies mit Scout Wiki ausschließlich diese zwei Seiten über die festen IDs (`fetch`), zuerst die gemeinsamen Requirements, dann das gewählte Profil:
