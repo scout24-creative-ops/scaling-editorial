@@ -8,8 +8,8 @@
       ],
       "files": {
         "SKILL.md": {
-          "sha256": "1cd66960842face840d4f697fa88c040f8cbef4af58814af1d930e2f780e406b",
-          "bytes": 11141,
+          "sha256": "188d928a715b5299ff1ca56f2da929306aaa3a8596df4b646aa09d4ae3a24783",
+          "bytes": 11813,
           "mode": "100644"
         },
         "agents/openai.yaml": {
