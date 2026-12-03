@@ -1,7 +1,8 @@
 ---
 name: scaling-editorial-publisher
-description: Erstellt unveröffentlichte Scaling-Editorial-Magazinartikel in Contentful samt News- und Rubrikteasern, Scout-Wiki-Produktionsakte und Signalregister. Für Editorial Publisher, CMS-Einbau, gezielte Bestandskorrekturen, Fortsetzung und lesende Prüfungen. Vor Standardeinbau Autorenschaft (Inga, Julia oder ImmoScout24 Redaktion) und zwei gehostete WebP-URLs klären. Neue Seiten nur magazine; bestehende beauftragte www-Ziele erhalten. Keine Veröffentlichung, Recherche, Artikelneufassung oder Bildgenerierung.
+description: Erstellt unveröffentlichte Scaling-Editorial-Artikel in Contentful, setzt News- und Rubrikteaser und pflegt Produktionsakte und Signalregister in Scout Wiki. Auch für gezielte Korrekturen und lesende Prüfungen. Vor Einbau Autorenschaft und zwei gehostete WebP-URLs bestätigen. Neue Seiten nur im Magazin; bestehende www-Ziele erhalten. Keine Veröffentlichung, Recherche, Artikelneufassung oder Bildgenerierung.
 ---
+
 
 
 

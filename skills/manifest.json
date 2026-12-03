@@ -183,8 +183,8 @@
       "requires_skills": [],
       "files": {
         "SKILL.md": {
-          "sha256": "f6aae47b9a1611983b81ce4412274c57104572bf0b67f978d57d7ff79e1607ca",
-          "bytes": 23165,
+          "sha256": "356bd55fb3a12bcdecf67b0034a5fde2723f2321c7629d6690f393c30939359a",
+          "bytes": 23069,
           "mode": "100644"
         },
         "agents/openai.yaml": {
