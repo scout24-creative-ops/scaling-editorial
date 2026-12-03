@@ -16,7 +16,7 @@ Bestätige für Standardaufträge beide vollständigen, voneinander verschiedene
 Auf dem vorhandenen Artikelroot `div.lpb-editorial-ux--article` nur `data-lpb-image-title-url` und `data-lpb-image-list-url` hinterlegen (nur bekannte Rollen bei Artikel-only). Kein drittes Attribut, kein neues Contentful-Feld. Verwende bei Umplatzierungen nur bestätigte Werte aus dem Artikelroot, Package oder belegtem Einbaustand. Bei älteren Einträgen fehlende Rollen gezielt klären statt Dateien abzuleiten oder automatisch zu migrieren. Ein unberührter Altbestand wird nicht umgebaut. Dokumentiere bei einem ohnehin beauftragten Wiki-Schritt die zwei URLs und den Prüfstatus unter Umsetzung; Original-Package unverändert lassen.
 
 - Titelbild `lpb-image--responsive` in der Bildfigur, `lpb-editorial-ux-card__image` und `lpb-editorial-ux-category-lead__image`: große URL, `width="1920" height="1080"`.
-- `lpb-editorial-ux-compact__image` und verlinktes `lpb-editorial-ux-reading__image`: kompakte URL des jeweils verlinkten Artikels, `width="128" height="72"` und beauftragter Inline-Stil laut Portal-UX. Dieselbe kompakte URL für beide Slots. Beim Wechsel von Lead zu Liste die Datei bewusst wechseln.
+- `lpb-editorial-ux-compact__image` und verlinktes `lpb-editorial-ux-reading__image`: kompakte URL des jeweils verlinkten Artikels, `width="128" height="72"` als HTML-Maße; die Anzeigegröße setzt die Magazin-Bridge über die vorhandenen Klassen ohne Inline-Stil. Dieselbe kompakte URL für beide Slots. Beim Wechsel von Lead zu Liste die Datei bewusst wechseln.
 
 ## Vor- und Rückleseprüfung
 
