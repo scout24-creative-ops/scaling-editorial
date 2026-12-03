@@ -8,8 +8,8 @@
       ],
       "files": {
         "SKILL.md": {
-          "sha256": "188d928a715b5299ff1ca56f2da929306aaa3a8596df4b646aa09d4ae3a24783",
-          "bytes": 11813,
+          "sha256": "b2ee136b3f6f5a131644acab8c94328ce4c02b6c5c3ae630d41a2cd820d693fd",
+          "bytes": 9791,
           "mode": "100644"
         },
         "agents/openai.yaml": {
@@ -23,8 +23,8 @@
           "mode": "100644"
         },
         "references/editorial-policy.md": {
-          "sha256": "a38cda498685c4a9bce64408948f11b19ae0d2d8e011610013b3dae957df0ef8",
-          "bytes": 30096,
+          "sha256": "258b2824c732edc91d13e71982231a6848bae6a78e5f859eb410a419cd4ef5f9",
+          "bytes": 30262,
           "mode": "100644"
         },
         "references/file-delivery.md": {
@@ -38,8 +38,8 @@
           "mode": "100644"
         },
         "references/output-contract.md": {
-          "sha256": "3619a8dee7d89220c4e93e68bcd7922fbc4dae3f83a400ce99bef36bfd3bec3b",
-          "bytes": 15242,
+          "sha256": "735fc8bd9aeddfb094ce8caf3c491bb31bb28e7ce358efb633c7600aecde02f7",
+          "bytes": 15358,
           "mode": "100644"
         },
         "scripts/write_package.py": {
