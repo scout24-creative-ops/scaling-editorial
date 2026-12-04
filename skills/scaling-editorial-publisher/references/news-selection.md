@@ -30,6 +30,21 @@ Platzhalter verwenden die vorhandene kanonische unverbundene Teaservariante mit 
 
 Ein Artikel erscheint auf News insgesamt genau einmal. Seine zusätzliche notwendige Präsenz auf der eigenständigen Rubrikübersicht ist korrekt und wird dadurch nicht entfernt. Kein Artikel darf beim Umordnen verloren gehen. Bisherige doppelte News-Darstellungen zu einer verifizierten Identität zusammenführen und alle übrigen eindeutigen Artikel erhalten. Unterschiedliche Fassungen oder widersprüchliche Metadaten vor dem abhängigen Write klären.
 
+## Verbindlicher Platzierungscheck bei jedem neuen Artikel
+
+Für neue Magazinartikel berechnet `scripts/check_news_order.py` aus dem frisch gelesenen News-HTML und den belegten Artikeldaten die verbindliche Reihenfolge. Alte manuelle Sortierungen nicht als Datumsreihenfolge übernehmen. Das Skript ist read-only und schreibt weder Contentful noch eine andere Seite.
+
+1. Speichere das unveränderte HTML der bestehenden News-Seite als `news-before.html`. Erstelle eine JSON-Datei nach diesem Beispiel (Demo-Werte; in der Praxis alle bisherigen echten News-Artikel und genau den einen neuen aufnehmen):
+
+   ```json
+   {"new_path":"/lifestyle/neuer-artikel","articles":[{"path":"/immobilienmarkt/bisheriger-artikel","entry_id":"EchteBestandsEntryID","category":"Mieten","date":"2026-12-03"},{"path":"/lifestyle/neuer-artikel","entry_id":"EchteNeueEntryID","category":"Lifestyle","date":"2026-12-04"}]}
+   ```
+
+   `path` ist der öffentliche Magazinpfad ohne `/magazine`. `category` ist die belegte redaktionelle Rubrik aus portal-config.json. Verwende bei einem Bestandsartikel ohne belegtes Datum `null`, niemals ein erfundenes Datum. Keine sonstigen Entwürfe oder archivierten Artikel ergänzen.
+2. Führe `python3 scripts/check_news_order.py --baseline-html news-before.html --manifest news-articles.json` aus und setze genau die zurückgegebenen Zonen um: `lead`, `right`, `Immobilienmarkt`, `Lifestyle`. Artikel mit jüngstem Datum wird ohne redaktionellen Pin Hauptteaser; bei gleichem Datum behalten bisherige Karten ihre relative Reihenfolge. Frühere Haupt- und kleine Teaser bleiben erhalten und rücken je nach verfügbarem Platz nach rechts bzw. in ihre Rubrikreihe unten. Bei kleinem Bestand bleibt die Rubrikabdeckung unten geschützt. Der neue Artikel steht auf News genau einmal; separat auch einmal auf seiner eigenen Rubrikseite.
+3. Behalte die vorhandene Zahl an Plätzen rechts als Obergrenze, höchstens fünf. **Für den aktuellen Live-Stand keine Plätze oder Platzhalter neu hinzufügen und keine alten Demo-Zonen wiederherstellen.** Diese Bestandsschutzregel geht bei der Aufnahme neuer Artikel den historischen Platzhalter-Quoten weiter unten vor. News-Banner, Rubrikgrenzen und übriges Layout unverändert lassen.
+4. Führe vor dem News-Update denselben Befehl zusätzlich mit `--news-html news-preflight.html` aus; wiederhole ihn nach dem Rücklesen mit `--news-html news-readback.html` und demselben Baseline-HTML/Manifest. Fehler oder fehlender Checker stoppen den News-Write bzw. die Abschlussmeldung; kein manuelles Durchwinken. Der gewöhnliche Magazin-Check für die einmalige Platzierung auf News und der Rubrikseite bleibt zusätzlich Pflicht. Dieser Ablauf veröffentlicht nichts automatisch.
+
 ## Redaktionelle Hauptartikelauswahl erhalten
 
 Eine ausdrückliche Anweisung wie „Setze Artikel X dauerhaft als Hauptteaser“ darf die chronologische Standardauswahl übersteuern. Löse X eindeutig innerhalb derselben Site auf und dokumentiere diese gezielte Auswahl am vorhandenen News-Home-Abschnitt mit dem optionalen, ausschließlich redaktionellen Attribut `data-lpb-news-pinned-entry-id="ECHTE_ENTRY_ID"`. Es dient dem Publisher als persistenter Auswahlhinweis, ist kein neues CMS-Feld oder Frontend-Verhalten. Füge es nur nach einer tatsächlichen ausdrücklichen Auswahl hinzu; der zufällig bisher große Artikel, eine Layoutfreigabe oder eine Fixture ist keine dauerhafte Festlegung. Kein Platzhalterwert im gespeicherten HTML.
