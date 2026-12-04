@@ -123,7 +123,7 @@ The following entries remain intact for existing-page preservation and explicitl
 - Resolve author data and article-specific date/reading-time data through the canonical author contract below. Never infer the author from the ChatGPT account, category, topic or prior article, and never assign a test author as a fallback.
 - Preserve the supplied publication date. Never derive it from the current date, a Contentful timestamp or the requested status.
 - Obtain the actual personally selected hosted image URL before implementation under required-inputs-and-placement.md. Use that same image in the article and both required teasers. No automatic grey image, TEXT_TEST fallback or unresolved placeholder URL, even for drafts/tests. A local download is not hosting. Preserve actual matching alt text, caption, credit and confirmed AI status; clarify concrete metadata conflicts. Intended title-image size is 1920×1080; independent downloading/pixel proof is not a prerequisite. Never invent an asset.
-- Map supplied title-image alt text and confirmed AI status according to the `scaling-editorial-article` hero-caption rule. Use the canonical `lpb-editorial-article__media--with-caption` structure with its media frame and one `figcaption` when a caption or AI label is present; never infer an AI claim.
+- Map supplied title-image alt text and confirmed AI status according to the `scaling-editorial-article` hero-caption rule. Use the canonical `lpb-editorial-article__media--with-caption` structure only when an individual caption or credit remains after applying the hero-caption rule; never infer an AI claim.
 - Render every public source with its supplied publisher and short source title, optionally followed by its supplied publication date. Preserve the complete verified original HTTPS URL unchanged in `href`, including its query and fragment; never display the full URL as the label. Missing publisher/title data needs targeted clarification, never an invented attribution. Missing or unsafe required source URLs are `ASK`; the non-linked demo-source exception applies only to explicitly labelled demo content.
 
 ## Overview and consistency
@@ -391,8 +391,8 @@ Editable and repeatable:
 - Without the News navigation, render the category in `.lpb-editorial-article__category`. When the preceding News navigation already marks the same category as active, add `lpb-editorial-article--with-news-nav` to the article root so the badge is hidden while the category remains in `data-lpb-article-category`.
 
 Hero captions:
-- For a confirmed AI-generated hero illustrating a general topic, render exactly one visible caption span: `KI-generiertes redaktionelles Symbolbild`. Omit additional descriptive or thematic caption text; keep the meaningful supplied alt text for accessibility. Deduplicate identical caption and AI-label metadata rather than printing the label twice.
-- For a specific real building, person, place or event, retain the shortest necessary non-documentary clarification after the AI label, for example `KI-generiertes redaktionelles Symbolbild – keine Aufnahme des beschriebenen Gebäudes.` Omit an optional introductory thematic sentence. Preserve required factual credits for other image types and the visible technical-placeholder notice when that exception applies.
+- For a confirmed AI-generated magazine hero, keep the visible AI heart in the approved image asset and preserve the meaningful alt text. Do not output the generic caption `KI-generiertes redaktionelles Symbolbild`, even if it is supplied in the Article Package. AI status alone never creates a `figcaption`.
+- Preserve individual image notes (for example `Keine Aufnahme des beschriebenen Gebäudes.`), factual credits and the technical-placeholder notice where applicable. If an individual note shares a caption with the generic AI phrase, remove only the generic phrase and its separator. If nothing remains, omit the `figcaption` entirely; never output an empty caption.
 - This display rule applies to article hero images in both variants. It does not shorten chart source captions, remove source evidence or change the image or its alt text.
 
 Sources:
@@ -405,7 +405,7 @@ Sources:
 
 Locked:
 - Preserve the single `lpb-editorial-article` section, header, 16:9 media, subline, body and sources structures and their class names. Never duplicate the H1, subline, title image or figcaption while applying the canonical order.
-- Preserve the supplied title-image URL and intended production size of 1920×1080 pixels with canonical HTML `width="1920" height="1080"`; these attributes do not claim a completed file check. Do not require independent image verification before draft writing; this Publisher never publishes. Without caption data preserve the original media structure. With supplied caption or AI-label data use only the canonical `lpb-editorial-article__media--with-caption` structure; do not add sharing controls, sidebar, recommendations, navigation or footer inside this module.
+- Preserve the supplied title-image URL and intended production size of 1920×1080 pixels with canonical HTML `width="1920" height="1080"`; these attributes do not claim a completed file check. Do not require independent image verification before draft writing; this Publisher never publishes. When no individual caption or credit remains, use the canonical media structure without a caption. If one remains, use only the canonical `lpb-editorial-article__media--with-caption` structure; do not add sharing controls, sidebar, recommendations, navigation or footer inside this module.
 - Use meaningful supplied alt text when the image conveys information. Use `alt=""` only for a genuinely decorative image; missing safe context is `ASK`.
 
 Runtime:

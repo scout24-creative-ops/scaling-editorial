@@ -4,6 +4,8 @@ Gilt bei Neuanlage, bei vollständiger Überarbeitung und beim Nachziehen des be
 
 ## Vor dem ersten CMS-Write
 
+**Titelbild:** Vor dem Speichern und nach dem Rücklesen prüfen, dass die generische KI-Bildunterschrift nicht im `figcaption` steht und kein leerer `figcaption` angelegt wurde. Das KI-Herz im bereitgestellten Bild, Alttext, individuelle Bildhinweise und Credits bleiben erhalten. Siehe die Titelbild-Regel in editorial-policy.md.
+
 1. **Hinweis:** Genau einmal den festen Hinweis als eigener, sichtbarer Block direkt vor dem Quellenblock, auf derselben DOM-Ebene. Füge bei Bedarf einen eindeutigen ID-Wert statt des Beispiels ein. Belasse individuelle methodische Einschränkungen im Artikeltext. Nicht mit dem Quellenblock oder einer Bildunterschrift vermischen.
 
    ```html
