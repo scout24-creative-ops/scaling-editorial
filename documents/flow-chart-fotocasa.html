@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Scaling Editorial · Editorial Flow</title><style>:root {
+      --ink: #17191c;
+      --muted: #63686f;
+      --line: #d7d9d4;
+      --line-strong: #969d98;
+      --paper: #f7f7f3;
+      --card: #fff;
+      --accent: #00d6b9;
+      --accent-dark: #006b5e;
+      --accent-soft: #dffff8;
+      --data: #eaf9f5;
+      --data-line: #78bbae;
+      --blue: #f0f7fb;
+      --blue-line: #c9dae5;
+      --warm: #fbf6e9;
+      --warm-line: #dfd4bc;
+      --violet: #f5f0fb;
+      --violet-line: #d8cce8;
+      --learn: #f1eef7;
+      --learn-line: #c9bedc;
+      --danger: #fff4f1;
+      --danger-line: #d9a89b;
+      --shadow: 0 18px 50px rgba(19, 28, 26, .12), 0 2px 8px rgba(19, 28, 26, .08);
+    }
+.updated-label {
+      display: inline-flex;
+      margin: 0;
+      padding: 5px 9px;
+      border: 1px solid #40887b;
+      border-radius: 999px;
+      color: #b9e8df;
+      background: #183a35;
+      font-size: 10px;
+      font-weight: 760;
+      letter-spacing: .075em;
+    }
+.flow-top-row { align-items: flex-start; flex-wrap: wrap; }
+.flow-subline {
+      margin: 9px 0 0;
+      color: #91a19b;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101514;color:#f1f5f3;font-family:"Make It Better",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1380px,calc(100% - 40px));margin:auto;padding:38px 0 56px}
+.topbar h1{margin:13px 0 0;color:#f1f5f3;font-size:clamp(31px,3.5vw,48px);line-height:1.04;letter-spacing:-.045em}
+.language-switch{display:inline-flex;padding:3px;border:1px solid #35423e;border-radius:999px;background:#171d1b}
+.language-switch button{min-width:49px;padding:7px 10px;border:0;border-radius:999px;cursor:pointer;background:transparent;color:#91a19b;font-family:inherit;font-weight:700;font-size:11px}
+.language-switch button[aria-pressed=true]{color:#e9f4f1;background:#183a35}
+.language-switch button:focus-visible{outline:2px solid #6d9a90;outline-offset:2px}
+main{margin-top:27px}.canvas{padding:10px 24px 24px;border-radius:18px}
+.source{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 38px;padding:12px 16px;border:1px solid #315f56;border-radius:16px;background:#172724}
+.source svg{width:26px;height:26px;flex:none;color:#84958f}.source strong{display:block;color:#f0f3f2;font-size:15px}.source span{display:block;margin-top:3px;color:#91a19b;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.stage{display:flex;position:relative;min-width:0;flex-direction:column;align-items:center;padding:31px 12px 14px;border:1px solid #3d6074;border-radius:15px;background:#192b37;color:#eef3f1;text-align:center}
+.stage.human{border:1px dashed #65706b;background:#151a19}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;width:20px;transform:translateY(-50%);color:#91a19b;text-align:center;pointer-events:none}
+.stage .step-label{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;min-height:26px;padding:6px 12px;border-radius:999px;background:#183a35;color:#b3b3b3;font-size:12px;font-weight:680;line-height:1}
+.stage h2{display:grid;place-items:center;min-height:2.2em;margin:0;color:#f4f6f5;font-size:clamp(20px,1.9vw,28px);line-height:1.06;letter-spacing:-.035em;overflow-wrap:anywhere}
+.stage .caption{margin:9px 0 10px;color:#8f9b97;font-size:15px;line-height:1.4}
+.support{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:0 0 10px}.support span{padding:6px 7px;border:1px solid #456171;border-radius:9px;background:#21343f;color:#dce4e1;font-size:11px;line-height:1.2}
+.package{margin:auto 0 0;padding:7px 10px;border-radius:999px;background:#142c29;color:#b3b3b3;font-size:12px;font-weight:680;line-height:1.15}
+@media(min-width:1200px){.stage{min-height:278px}}
+@media(max-width:1199px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}.stage:nth-child(3)::after{content:none}}
+@media(max-width:680px){.shell{width:calc(100% - 24px);padding:24px 0 36px}.canvas{padding:2px 0 12px}.source{margin-bottom:28px}.flow{grid-template-columns:1fr;gap:30px}.stage:not(:last-child)::after{content:"↓";right:auto;left:calc(50% - 10px);top:auto;bottom:-22px;transform:none}.stage h2{min-height:0}.stage{padding:27px 16px 14px}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{width:100%;padding:0}.language-switch{display:none}.stage{break-inside:avoid}.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.stage::after{display:none}}
+
+.wiki{position:relative;margin:0 0 22px;padding:13px 15px 11px;border:1px solid #315f56;border-radius:16px;background:#172724}
+.wiki header{display:flex;align-items:center;gap:11px}.wiki-icon{flex:none;color:#b9e8df;font-size:23px}
+.wiki h2{color:#f0f3f2;font-size:16px;margin:0}.wiki p{color:#91a19b;font-size:12px;line-height:1.35;margin:3px 0 0}
+.wiki-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:8px 0 0;margin:6px 0 0;border-top:1px dashed #315f56}
+.wiki-links li{padding-left:9px;border-left:1px dashed #40887b}.wiki-links strong{color:#eef3f1;font-size:12px}.wiki-verb{color:#b9e8df;margin-right:3px;font-size:11px}
+.source{margin-bottom:10px}
+.journalist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.37fr);margin:0 0 24px;gap:14px}
+.journalist span{display:block;color:#b9e8df;border-top:1px solid #40887b;border-inline:1px solid #40887b;border-radius:8px 8px 0 0;text-align:center;padding:5px 8px 0;font-size:12px;font-weight:650}
+.flow{grid-template-columns:minmax(0,1fr) .46fr minmax(0,1fr) .46fr minmax(0,1.15fr) .46fr minmax(0,1fr) .8fr;gap:8px;align-items:stretch}
+.stage,.stage.human{height:100%;min-height:0;padding:24px 12px 12px}.stage::after{content:none!important}
+.stage h2{min-height:2em;font-size:clamp(20px,1.85vw,27px)}.stage .caption{margin-bottom:8px;font-size:14px}.support{margin-bottom:9px}
+.in-chat-review{display:flex;align-items:center;justify-content:center;gap:5px;margin:auto 0 0;padding-top:7px;border-top:1px dashed #456171;color:#b9e8df;font-size:11px;line-height:1.25}
+.in-chat-review svg{flex:none;width:17px;height:17px}
+.handoff{display:grid;align-content:center;min-width:0;position:relative;text-align:center}
+.handoff::before{content:"";position:absolute;top:50%;left:-8px;right:-8px;border-top:1px solid #536a64;z-index:0}
+.handoff::after{content:"";position:absolute;top:calc(50% - 3px);right:-6px;width:5px;height:5px;border-right:1px solid #79918a;border-top:1px solid #79918a;transform:rotate(45deg)}
+.packet{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;gap:3px;width:calc(100% - 8px);padding:7px 3px;border:1px solid #315f56;border-radius:999px;background:#142c29;color:#b3b3b3;font-size:11px;line-height:1.1;overflow-wrap:anywhere}
+.packet svg{width:13px;height:13px;color:#b9e8df}
+.destination{align-self:center;min-width:0;padding-left:9px}.publish-label{font-size:11px;color:#b9e8df;text-align:center;line-height:1.25;margin:0 0 8px}
+.window{border:1px solid #456171;border-radius:10px;background:#172724;overflow:hidden;text-align:center}
+.window-bar{display:flex;gap:4px;padding:7px 8px;border-bottom:1px solid #315f56;background:#21343f}
+.window-bar b{width:4px;height:4px;border-radius:50%;background:#91a19b}.window-body{padding:9px}
+.window-tag{display:block;color:#b9e8df;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:3px}.window-body strong{color:#f4f6f5;font-size:14px}
+.mini-content{display:grid;gap:4px;margin-top:8px;grid-template-columns:1fr 1fr}.mini-content i{height:7px;border-radius:2px;background:#315f56}.mini-content i:first-child{grid-column:span 2;height:13px;background:#456171}
+@media(max-width:1050px){
+.journalist{grid-template-columns:1fr}.journalist span{border-inline:0;text-align:left}
+.flow{grid-template-columns:minmax(0,1fr);gap:10px}.stage{padding:22px 14px 12px}.stage h2{min-height:0}
+.handoff{min-height:57px;align-content:center}.handoff::before{inset:-9px auto -9px 50%;border-top:0;border-left:1px solid #536a64}.handoff::after{top:auto;bottom:-6px;right:auto;left:calc(50% - 2px);transform:rotate(135deg)}
+.packet{width:auto;display:inline-flex;padding:6px 12px}.destination{padding-left:0;margin:8px 0 0;width:min(220px,100%);justify-self:center}
+}
+@media(max-width:680px){.wiki-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.flow{grid-template-columns:minmax(0,1fr) .46fr minmax(0,1fr) .46fr minmax(0,1.15fr) .46fr minmax(0,1fr) .8fr;gap:5px}.destination{width:auto}}
+
+.source{margin-bottom:20px}.canvas{position:relative}.journalist{margin-bottom:24px}
+.wiki-connection-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.wiki{position:relative;margin:88px 0 0;padding:16px;border:1px solid #315f56;border-radius:16px;background:#172724}
+.wiki header{position:relative;display:flex;align-items:center;gap:11px;justify-content:flex-start}.wiki header>div:first-of-type{min-width:0}
+.wiki-legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;color:#b8c5c1;font-size:11px}.wiki-legend span{display:inline-flex;align-items:center;gap:5px}.wiki-legend span::before{content:"";width:13px;border-top:1.6px solid #91a19b}.wiki-legend .dashed::before{border-top-style:dashed}
+.wiki-pages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:13px 0 0}
+.wiki-page{position:relative;z-index:3;display:flex;min-width:0;flex-direction:column;gap:6px;padding:10px 8px;border:1px solid #315f56;border-radius:9px;background:#192b37}
+.wiki-page h3{margin:0;color:#f4f6f5;font-size:13px;overflow-wrap:anywhere;line-height:1.18}
+.wiki-page p{margin:0;font-size:11.5px;line-height:1.33;color:#a8b6b1}
+.wiki-access{display:flex;flex-direction:column;gap:4px;padding:3px 0 0;margin:auto 0 0;list-style:none}
+.wiki-access li{--c:#91a19b;border-left:2px solid var(--c);padding-left:4px;color:#dce4e1;font-size:10px;line-height:1.2}
+.wiki-access .reference,.wiki-access .planned{border-left-style:dashed}
+.wiki-access .access-trend{--c:#80c8b7}.wiki-access .access-story{--c:#89b7d0}.wiki-access .access-writer{--c:#c5abd8}.wiki-access .access-publisher{--c:#dfbc85}
+.wiki p.future-note{margin-top:11px;color:#a8b6b1}
+@media(max-width:1050px){.wiki-connection-canvas{display:none}.wiki{margin-top:24px}.wiki-pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.wiki-pages{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki header{flex-wrap:wrap}.wiki-legend{margin-left:0}}
+@media(max-width:350px){.wiki-pages{grid-template-columns:1fr}}
+@media print{.wiki-connection-canvas{display:none}.wiki{margin-top:16px;break-inside:avoid}.wiki-pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.source{margin-bottom:36px}
+.wiki{margin-top:42px}
+.flow>.skill-node{position:relative}
+.flow>.skill-node::after{content:"";position:absolute;top:100%;left:50%;height:42px;border-left:1px solid #78a498;pointer-events:none}
+#skill-publisher .publisher-to-live{position:absolute;top:50%;left:100%;width:18px;height:1px;background:#91a19b;z-index:2;pointer-events:none}
+#skill-publisher .publisher-to-live::after{content:"";position:absolute;top:-3px;right:0;width:6px;height:6px;border-right:1px solid #91a19b;border-top:1px solid #91a19b;transform:rotate(45deg)}
+.destination{padding-left:12px}
+.wiki-page{padding:10px 9px 11px}
+@media(max-width:1050px){
+  .wiki{margin-top:24px}
+  .flow>.skill-node::after{display:none}
+  #skill-publisher .publisher-to-live{top:100%;left:calc(50% - .5px);height:14px;width:1px}
+  #skill-publisher .publisher-to-live::after{top:auto;bottom:0;right:-3px;transform:rotate(135deg)}
+  .destination{padding-left:0;margin-top:12px}
+}
+@media print{.flow>.skill-node::after{display:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.destination{align-self:start;padding-left:12px}
+#skill-publisher .publisher-to-live{top:29px}
+.release-flow{display:grid;min-width:0;gap:0}
+.release-window .window-bar{padding:5px 8px}
+.release-window .window-body{padding:6px 5px}
+.release-window .window-body strong{font-size:13px;overflow-wrap:break-word}
+.release-down{font-size:15px;line-height:1;color:#91a19b;text-align:center;padding:3px 0}
+.release-gate{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;color:#b9e8df}
+.release-icon{grid-column:2;display:grid;place-items:center;width:30px;height:30px;border:1px solid #456171;border-radius:50%;background:#172724}
+.release-icon svg{width:17px;height:17px}
+.release-gate strong{grid-column:3;padding-left:5px;font-size:11px;line-height:1.15;text-align:left}
+@media(min-width:1051px){.flow{grid-template-columns:minmax(0,1fr) .46fr minmax(0,1fr) .46fr minmax(0,1.15fr) .46fr minmax(0,1fr) minmax(130px,1fr)}}
+@media(max-width:1050px){#skill-publisher .publisher-to-live{top:100%}.destination{padding-left:0}}
+</style></head>
+<body><div class="shell"><header class="topbar"><div class="flow-top-row"><span class="updated-label" data-en="UPDATED · 10 DEC 2026" data-de="AKTUALISIERT · 10. DEZ. 2026">UPDATED · 10 DEC 2026</span><div class="language-switch" role="group" aria-label="Language"><button type="button" lang="de" data-language="de" aria-pressed="false">DE</button><button type="button" lang="en" data-language="en" aria-pressed="true">EN</button></div></div><h1>Scaling Editorial · Editorial Flow</h1><p class="flow-subline" data-en="How a verified signal becomes an editorial article." data-de="Wie aus einem geprüften Signal ein redaktioneller Artikel wird.">How a verified signal becomes an editorial article.</p></header>
+<main class="canvas"><section class="source" aria-labelledby="sources"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="6" r="1.5" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="1.5" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 4.5h10v3H9zM9 10.5h10v3H9zM9 16.5h10v3H9z" stroke="currentColor" stroke-width="1.6"/></svg><div><strong id="sources" data-en="Data &amp; Sources" data-de="Daten &amp; Quellen">Data &amp; Sources</strong><span data-en="Public sources and Scout24 data where relevant and available" data-de="Öffentliche Quellen und bei Bedarf verfügbare Scout24-Daten">Public sources and Scout24 data where relevant and available</span></div></section><ol class="flow" aria-label="Editorial workflow"><li class="flow-node skill-node"><article class="stage" id="skill-trend"><span class="step-label" data-en="1 Discover" data-de="1 Entdecken">1 Discover</span><h2>Trend Finder</h2><p class="caption" data-en="Finds and checks relevant signals from public sources." data-de="Findet und prüft relevante Signale aus öffentlichen Quellen.">Finds and checks relevant signals from public sources.</p></article></li><li class="handoff"><span class="packet"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M4 2h7l3 3v11H4zM10 2v4h4M6.5 9h5m-5 3h5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Signal Package</strong></span></li><li class="flow-node skill-node"><article class="stage" id="skill-story"><span class="step-label" data-en="2 Develop" data-de="2 Entwickeln">2 Develop</span><h2>Story Creator</h2><p class="caption" data-en="Defines the reader question and verifies the evidence before writing." data-de="Klärt die Leserfrage und prüft die Belege, bevor geschrieben wird.">Defines the reader question and verifies the evidence before writing.</p></article></li><li class="handoff"><span class="packet"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M4 2h7l3 3v11H4zM10 2v4h4M6.5 9h5m-5 3h5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Story Package</strong></span></li><li class="flow-node skill-node"><article class="stage" id="skill-writer"><span class="step-label" data-en="3 Write" data-de="3 Schreiben">3 Write</span><h2>Article Writer</h2><p class="caption" data-en="Writes the article using verified facts and editorial standards." data-de="Schreibt den Artikel auf Basis geprüfter Fakten und redaktioneller Standards.">Writes the article using verified facts and editorial standards.</p><div class="support"><span>Image Creator</span><span>Chart Creator · optional</span></div><div class="in-chat-review"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 19v-2a4 4 0 0 1 4-4h3m4 3 2 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Journalist reviews in chat" data-de="Redaktion prüft im Chat">Journalist reviews in chat</span></div></article></li><li class="handoff"><span class="packet"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none"><path d="M4 2h7l3 3v11H4zM10 2v4h4M6.5 9h5m-5 3h5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Article Package</strong></span></li><li class="flow-node skill-node"><article class="stage" id="skill-publisher"><span class="publisher-to-live" aria-hidden="true"></span><span class="step-label" data-en="4 Publish" data-de="4 Veröffentlichen">4 Publish</span><h2>Publisher</h2><p class="caption" data-en="Creates an unpublished Contentful page for preview." data-de="Legt eine unveröffentlichte Contentful-Seite zur Vorschau an.">Creates an unpublished Contentful page for preview.</p></article></li><li class="flow-node destination"><div class="release-flow" role="group" aria-labelledby="release-path-title"><span id="release-path-title" class="sr-only" data-en="Draft, human review and publication" data-de="Entwurf, Prüfung und Veröffentlichung">Draft, human review and publication</span><div class="window release-window"><div class="window-bar" aria-hidden="true"><b></b><b></b><b></b></div><div class="window-body"><span class="window-tag" data-en="DRAFT" data-de="ENTWURF">DRAFT</span><strong data-en="Sandbox preview" data-de="Sandbox-Vorschau">Sandbox preview</strong></div></div><div class="release-down" aria-hidden="true">↓</div><div class="release-gate"><span class="release-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 19v-2a4 4 0 0 1 4-4h3m4 3 2 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong data-en="Human Review" data-de="Freigabe">Human Review</strong></div><div class="release-down" aria-hidden="true">↓</div><div class="window release-window"><div class="window-bar" aria-hidden="true"><b></b><b></b><b></b></div><div class="window-body"><span class="window-tag" data-en="PUBLISHED" data-de="VERÖFFENTLICHT">PUBLISHED</span><strong data-en="Live magazine" data-de="Live-Magazin">Live magazine</strong></div></div></div></li></ol><section class="wiki" aria-labelledby="wiki-heading"><header><span class="wiki-icon" aria-hidden="true">▤</span><div><h2 id="wiki-heading" data-en="Scout Wiki Pages" data-de="Scout-Wiki-Seiten">Scout Wiki Pages</h2><p data-en="Editorial Workspace · The guidance we use and the records we keep." data-de="Editorial Workspace · Gemeinsame Vorgaben und Dokumentation.">Editorial Workspace · The guidance we use and the records we keep.</p></div></header><ul class="wiki-pages"><li class="wiki-page" id="wiki-taxonomy"><h3 data-en="Taxonomy" data-de="Taxonomie">Taxonomy</h3><p data-en="Defines topics, categories, and sources to check or exclude." data-de="Definiert Themen, Rubriken sowie Pflichtquellen und ausgeschlossene Quellen.">Defines topics, categories, and sources to check or exclude.</p></li><li class="wiki-page" id="wiki-signals"><h3 data-en="Signal Register" data-de="Signalregister">Signal Register</h3><p data-en="Tracks existing signals and the articles they led to." data-de="Dokumentiert bisherige Signale und die daraus entstandenen Artikel.">Tracks existing signals and the articles they led to.</p></li><li class="wiki-page" id="wiki-formats"><h3 data-en="Story Formats" data-de="Story-Formate">Story Formats</h3><p data-en="Defines formats such as regional comparisons, explainers and decision guides." data-de="Definiert Formate wie Regionalvergleich, Erklärstück oder Entscheidungshilfe.">Defines formats such as regional comparisons, explainers and decision guides.</p></li><li class="wiki-page" id="wiki-patterns"><h3 data-en="Article Patterns" data-de="Artikelmuster">Article Patterns</h3><p data-en="Reusable hooks and reader questions for stories built around internal data." data-de="Wiederverwendbare Aufhänger und Leserfragen für Geschichten mit internen Daten.">Reusable hooks and reader questions for stories built around internal data.</p></li><li class="wiki-page" id="wiki-catalog"><h3 data-en="Data Source Catalog" data-de="Datenquellenkatalog">Data Source Catalog</h3><p data-en="Lists internal datasets, their definitions and limits. Helps enrich a story with evidence." data-de="Listet interne Datenquellen, Definitionen und Grenzen. Hilft, eine Story gezielt anzureichern.">Lists internal datasets, their definitions and limits. Helps enrich a story with evidence.</p></li><li class="wiki-page" id="wiki-requirements"><h3 data-en="Article Requirements" data-de="Article Requirements">Article Requirements</h3><p data-en="Shared writing guidelines and author-specific requirements where applicable." data-de="Gemeinsame Schreibregeln und bei Bedarf das passende Autorenprofil.">Shared writing guidelines and author-specific requirements where applicable.</p></li><li class="wiki-page" id="wiki-records"><h3 data-en="Production Records" data-de="Produktionsakten">Production Records</h3><p data-en="Archives the Signal, Story and Article Packages so the team can trace how a story came together." data-de="Archiviert Signal, Story und Article Package. So bleibt nachvollziehbar, wie der Artikel entstanden ist.">Archives the Signal, Story and Article Packages so the team can trace how a story came together.</p></li></ul></section></main></div>
+<script>const buttons=document.querySelectorAll("[data-language]");function localize(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(node=>{node.textContent=node.dataset[lang]});buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));document.querySelector(".language-switch").setAttribute("aria-label",lang==="de"?"Sprache":"Language");document.querySelector(".flow").setAttribute("aria-label",lang==="de"?"Redaktioneller Ablauf":"Editorial workflow");}buttons.forEach(button=>button.addEventListener("click",()=>localize(button.dataset.language)));
+</script></body></html>

@@ -6,6 +6,7 @@ on:
     paths:
       - 'documents/content-planning.html'
       - 'documents/flow-chart.html'
+      - 'documents/flow-chart-fotocasa.html'
       - 'documents/master-matrix.html'
       - 'documents/mvp-workplan.html'
       - '.github/workflows/publish-documents.yml'
@@ -33,7 +34,7 @@ jobs:
     steps:
       - name: Check out sources
         uses: actions/checkout@v4
-      - name: Prepare only the four approved documents
+      - name: Prepare only the approved documents
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -43,6 +44,7 @@ jobs:
           import shutil
           documents = [
               ("flow-chart.html", "Editorial Flow"),
+              ("flow-chart-fotocasa.html", "Editorial Flow for Fotocasa"),
               ("master-matrix.html", "Trend Matrix"),
               ("mvp-workplan.html", "Working Plan"),
               ("content-planning.html", "Content Plan"),
