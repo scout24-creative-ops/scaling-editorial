@@ -6,7 +6,7 @@ on:
     paths:
       - 'documents/content-planning.html'
       - 'documents/flow-chart.html'
-      - 'documents/flow-chart-fotocasa.html'
+      - 'documents/flow-chart-v2.html'
       - 'documents/master-matrix.html'
       - 'documents/mvp-workplan.html'
       - '.github/workflows/publish-documents.yml'
@@ -44,7 +44,7 @@ jobs:
           import shutil
           documents = [
               ("flow-chart.html", "Editorial Flow"),
-              ("flow-chart-fotocasa.html", "Editorial Flow for Fotocasa"),
+              ("flow-chart-v2.html", "Editorial Flow v2"),
               ("master-matrix.html", "Trend Matrix"),
               ("mvp-workplan.html", "Working Plan"),
               ("content-planning.html", "Content Plan"),
