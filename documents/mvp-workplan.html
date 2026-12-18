@@ -7,15 +7,15 @@ main{width:min(1520px,100%);margin:auto;padding:28px 26px 34px}a{color:var(--tea
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 10px;font-size:13px}.token{border:1px solid var(--border,#54655f);background:var(--fill,#23332d);border-radius:999px;padding:4px 10px}
 .roadmap{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel);max-inline-size:100%;max-block-size:calc(100dvh - 9rem);scrollbar-color:#65978a #182420;isolation:isolate}.grid{width:max(100%,calc(var(--w) + var(--cols)*var(--g)))}
 .head{position:sticky;top:0;z-index:5;background:var(--panel)}.row{display:grid;grid-template-columns:var(--w) repeat(var(--cols),minmax(0,1fr));min-height:36px;position:relative;align-items:center;border-bottom:1px solid #2c4039}.row .label{grid-column:1;align-self:stretch;display:flex;align-items:center;position:sticky;left:0;z-index:2;background:var(--panel);padding:7px 10px;border-right:1px solid var(--line);color:var(--soft);font-size:14px}.head .label{background:var(--deep);z-index:3}.group-start{border-top:1px solid #4a675d}.row .verticals{position:absolute;inset:0 0 0 var(--w);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));pointer-events:none}.verticals span{border-right:1px solid #294039}.month,.week{padding:7px 8px;border-right:1px solid #426058;background:#1a322b;font-size:14px}.week{background:var(--deep);color:var(--soft);font-size:13px;white-space:nowrap}.week small{display:block;font:inherit}.bar{position:relative;z-index:1;text-align:left;margin:3px 4px;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-inline-size:0;background:var(--fill);border:1px solid var(--border);border-radius:7px;color:inherit;font:inherit;font-size:14px;cursor:default}.bar:hover,.bar:focus-visible{filter:brightness(1.2)}:focus-visible{outline:2px solid #e8fff9;outline-offset:-2px}
-[data-state=Done]{--fill:#24553e;--border:#568e70}[data-state=History]{--fill:#263630;--border:#586b63}
+[data-state=Done]{--fill:#24553e;--border:#568e70}[data-state=Outlook]{--fill:#293d54;--border:#54779b}[data-state=History]{--fill:#263630;--border:#586b63}
 .tooltip{position:fixed;z-index:10;pointer-events:none;background:#20322b;color:var(--text);border:1px solid #639888;border-radius:10px;padding:13px 15px;width:min(410px,calc(100vw - 24px));box-shadow:0 6px 23px #0009;font-size:14px}.tooltip p{margin:0 0 6px}.tooltip p:last-child{margin:0}.kicker{color:var(--teal);font-weight:700;font-size:13px}.meta,.notes{color:var(--soft);font-size:13px}.notes p{margin:5px 0}@media(max-width:640px){:root{--w:122px;--g:117px}main{padding:20px 12px}.roadmap{max-block-size:calc(100dvh - 9rem)}}
 </style></head>
 <body><main><h1>Scaling Editorial Roadmap</h1>
 
 <div class="roadmap" id="roadmap" aria-label="Interaktive Timeline, horizontal scrollbar" tabindex="0"><div class="grid" id="grid"></div></div>
-<div class="legend" aria-label="Legende"><span class="token" data-state="Done">Erledigt</span><span class="token" data-state="History">Früherer Planstand</span></div>
-<div class="notes"><p>Details per Maus oder Tastaturfokus, auf Touch-Geräten per Tippen.</p><p>Die Timeline zeigt ausgewählte Punkte aus dem früher veröffentlichten Arbeitsplan. Balken sind keine aktuellen Termin- oder Lieferzusagen.</p></div>
-<section class="notes" aria-labelledby="outlook-title"><h2 id="outlook-title">Themen zur Weiterentwicklung</h2><p>Daten in Artikeln verständlich visualisieren, thematisch passende weiterführende Links anbieten und Bildmotive abwechslungsreicher gestalten.</p></section>
+<div class="legend" aria-label="Legende"><span class="token" data-state="Done">Erledigt</span><span class="token" data-state="History">Früherer Planstand</span><span class="token" data-state="Outlook">Ausblick ohne feste Termine</span></div>
+<div class="notes"><p>Details per Maus oder Tastaturfokus, auf Touch-Geräten per Tippen.</p><p>Oktober bis Dezember zeigen den früheren Arbeitsplan. Januar und Februar sind ein Ausblick ohne feste Termine.</p></div>
+
 </main><aside id="detail" class="tooltip" role="tooltip" hidden><p class="kicker" id="detailKind"></p><h2 id="detailTitle"></h2><p class="meta" id="detailWhen"></p><p id="detailText"></p></aside>
 <script id="roadmapData" type="application/json">
 [
@@ -90,14 +90,22 @@ main{width:min(1520px,100%);margin:auto;padding:28px 26px 34px}a{color:var(--tea
     8,
     "History",
     "Frühere Planung: Rollen und technische Übergabe für den Veröffentlichungsablauf klären."
+  ],
+  [
+    "Ausblick",
+    "Themen zur Weiterentwicklung",
+    14,
+    21,
+    "Outlook",
+    "Daten verständlich visualisieren, thematisch passende weiterführende Links anbieten und Bildmotive abwechslungsreicher gestalten. Öffentlicher Ausblick für Januar und Februar, ohne Aufgaben- oder Liefertermine."
   ]
 ]
 </script>
 <script>
 "use strict";
 const entries=JSON.parse(document.getElementById("roadmapData").textContent);
-const teams=["AI & Skills","Redaktion","CMS"];
-const states={Done:"Erledigt (früherer Stand)",History:"Früherer Planstand"};
+const teams=["AI & Skills","Redaktion","CMS","Ausblick"];
+const states={Done:"Erledigt (früherer Stand)",History:"Früherer Planstand",Outlook:"Ausblick ohne feste Termine"};
 const id=s=>document.getElementById(s);
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const makeDay=(i,d=0)=>new Date(Date.UTC(2026,8,28+i*7+d));
@@ -106,7 +114,7 @@ const dlong=new Intl.DateTimeFormat("de-DE",{day:"numeric",month:"long",year:"nu
 const mlong=new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"});
 const weekLabel=i=>df.format(makeDay(i))+"–"+df.format(makeDay(i,4));
 const dateLabel=(a,b)=>dlong.format(makeDay(a))+" bis "+dlong.format(makeDay(b,4));
-const last=13, detail=id("detail");let active=null;
+const last=21, detail=id("detail");let active=null;
 function hide(){if(active)active.removeAttribute("aria-describedby");active=null;detail.hidden=true;}
 function show(item,bar){if(active&&active!==bar)hide();const [team,title,start,end,status,desc]=item;active=bar;bar.setAttribute("aria-describedby","detail");id("detailKind").textContent=team+" · "+states[status];id("detailTitle").textContent=title;id("detailWhen").textContent=dateLabel(start,end);id("detailText").textContent=desc||"Früherer veröffentlichter Planstand.";detail.hidden=false;const r=bar.getBoundingClientRect();const w=detail.offsetWidth,h=detail.offsetHeight;detail.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+"px";detail.style.top=Math.max(8,r.bottom+h+14<=innerHeight?r.bottom+6:r.top-h-6)+"px";}
 const grid=id("grid");grid.style.setProperty("--cols",last+1);
