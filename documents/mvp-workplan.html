@@ -14,7 +14,7 @@ main{width:min(1520px,100%);margin:auto;padding:28px 26px 34px}a{color:var(--tea
 
 <div class="roadmap" id="roadmap" aria-label="Interaktive Timeline, horizontal scrollbar" tabindex="0"><div class="grid" id="grid"></div></div>
 <div class="legend" aria-label="Legende"><span class="token" data-state="Done">Erledigt</span><span class="token" data-state="History">Früherer Planstand</span><span class="token" data-state="Outlook">Ausblick ohne feste Termine</span></div>
-<div class="notes"><p>Details per Maus oder Tastaturfokus, auf Touch-Geräten per Tippen.</p><p>Oktober bis Dezember zeigen den früheren Arbeitsplan. Januar und Februar sind ein Ausblick ohne feste Termine.</p></div>
+<div class="notes"><p>Details per Maus oder Tastaturfokus, auf Touch-Geräten per Tippen.</p><p>Oktober bis Dezember zeigen den früheren Arbeitsplan. Januar und Februar zeigen einzelne Aufgaben auf Monatsebene, ohne feste Termine.</p></div>
 
 </main><aside id="detail" class="tooltip" role="tooltip" hidden><p class="kicker" id="detailKind"></p><h2 id="detailTitle"></h2><p class="meta" id="detailWhen"></p><p id="detailText"></p></aside>
 <script id="roadmapData" type="application/json">
@@ -92,19 +92,91 @@ main{width:min(1520px,100%);margin:auto;padding:28px 26px 34px}a{color:var(--tea
     "Frühere Planung: Rollen und technische Übergabe für den Veröffentlichungsablauf klären."
   ],
   [
-    "Ausblick",
-    "Themen zur Weiterentwicklung",
+    "AI & Skills",
+    "Diagramme in Artikel integrieren",
     14,
+    17,
+    "Outlook",
+    "Vorhandenen Diagramm-Ablauf ins Magazin einbinden und Regeln für Diagramme und Tabellen festlegen."
+  ],
+  [
+    "AI & Skills",
+    "Weiterführende Links und Elemente",
+    14,
+    17,
+    "Outlook",
+    "Passende Elemente sammeln und Regeln für Auswahl und Platzierung entwickeln."
+  ],
+  [
+    "AI & Skills",
+    "Strukturierte Artikeldaten",
+    14,
+    17,
+    "Outlook",
+    "Prüfen, wie sich strukturierte Angaben für Artikel konsistent erzeugen lassen."
+  ],
+  [
+    "AI & Skills",
+    "Bildmotive abwechslungsreicher machen",
+    14,
+    17,
+    "Outlook",
+    "Regeln für Motivwahl, Perspektive und Stil weiterentwickeln."
+  ],
+  [
+    "Redaktion",
+    "Redaktionelle Produktion und Zwischenstand",
+    14,
+    17,
+    "Outlook",
+    "Artikelproduktion fortführen und Rückmeldungen zum bisherigen Ablauf auswerten."
+  ],
+  [
+    "Daten",
+    "Daten für weitere Artikeltypen",
+    14,
+    17,
+    "Outlook",
+    "Prüfen, welche Daten sich zur Beantwortung weiterer Leserfragen einsetzen lassen."
+  ],
+  [
+    "Daten",
+    "Preisentwicklungen verständlich erklären",
+    14,
+    17,
+    "Outlook",
+    "Geeignete Daten für redaktionelle Beiträge zu Preisentwicklungen prüfen."
+  ],
+  [
+    "Redaktion",
+    "Redaktionelle Produktion fortführen",
+    18,
     21,
     "Outlook",
-    "Daten verständlich visualisieren, thematisch passende weiterführende Links anbieten und Bildmotive abwechslungsreicher gestalten. Öffentlicher Ausblick für Januar und Februar, ohne Aufgaben- oder Liefertermine."
+    "Den Arbeitsablauf anhand weiterer Artikel weiterentwickeln und Qualität im Blick behalten."
+  ],
+  [
+    "Redaktion",
+    "Ergebnisse prüfen und nächste Schritte ableiten",
+    18,
+    21,
+    "Outlook",
+    "Erfahrungen und Rückmeldungen sichten, bevor weitere Änderungen geplant werden."
+  ],
+  [
+    "Ausblick",
+    "Anforderungen für weitere Märkte prüfen",
+    18,
+    21,
+    "Outlook",
+    "Klärung statt Rollout: Sprache, Quellen und Publikationssystem eines weiteren Markts prüfen."
   ]
 ]
 </script>
 <script>
 "use strict";
 const entries=JSON.parse(document.getElementById("roadmapData").textContent);
-const teams=["AI & Skills","Redaktion","CMS","Ausblick"];
+const teams=["AI & Skills","Redaktion","Daten","CMS","Ausblick"];
 const states={Done:"Erledigt (früherer Stand)",History:"Früherer Planstand",Outlook:"Ausblick ohne feste Termine"};
 const id=s=>document.getElementById(s);
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
@@ -116,11 +188,11 @@ const weekLabel=i=>df.format(makeDay(i))+"–"+df.format(makeDay(i,4));
 const dateLabel=(a,b)=>dlong.format(makeDay(a))+" bis "+dlong.format(makeDay(b,4));
 const last=21, detail=id("detail");let active=null;
 function hide(){if(active)active.removeAttribute("aria-describedby");active=null;detail.hidden=true;}
-function show(item,bar){if(active&&active!==bar)hide();const [team,title,start,end,status,desc]=item;active=bar;bar.setAttribute("aria-describedby","detail");id("detailKind").textContent=team+" · "+states[status];id("detailTitle").textContent=title;id("detailWhen").textContent=dateLabel(start,end);id("detailText").textContent=desc||"Früherer veröffentlichter Planstand.";detail.hidden=false;const r=bar.getBoundingClientRect();const w=detail.offsetWidth,h=detail.offsetHeight;detail.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+"px";detail.style.top=Math.max(8,r.bottom+h+14<=innerHeight?r.bottom+6:r.top-h-6)+"px";}
+function show(item,bar){if(active&&active!==bar)hide();const [team,title,start,end,status,desc]=item;active=bar;bar.setAttribute("aria-describedby","detail");id("detailKind").textContent=team+" · "+states[status];id("detailTitle").textContent=title;id("detailWhen").textContent=status==="Outlook"?mlong.format(makeDay(start,3))+" · ohne festen Termin":dateLabel(start,end);id("detailText").textContent=desc||"Früherer veröffentlichter Planstand.";detail.hidden=false;const r=bar.getBoundingClientRect();const w=detail.offsetWidth,h=detail.offsetHeight;detail.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+"px";detail.style.top=Math.max(8,r.bottom+h+14<=innerHeight?r.bottom+6:r.top-h-6)+"px";}
 const grid=id("grid");grid.style.setProperty("--cols",last+1);
 const head=el("div","head");const months=el("div","row");months.append(el("span","label","Zeitplan"));
 for(let i=0;i<=last;){const month=mlong.format(makeDay(i,3));let j=i;while(j<last&&mlong.format(makeDay(j+1,3))===month)j++;const n=el("span","month",month);n.style.gridColumn="span "+(j-i+1);months.append(n);i=j+1;}head.append(months);
-const weeks=el("div","row");weeks.append(el("span","label","Arbeitswoche"));for(let i=0;i<=last;i++){weeks.append(el("span","week",weekLabel(i)));}head.append(weeks);grid.append(head);
+const weeks=el("div","row");weeks.append(el("span","label","Arbeitswoche"));for(let i=0;i<=last;i++){if(i===14||i===18){const w=el("span","week","Aufgaben im Monatsblick");w.style.gridColumn="span 4";weeks.append(w);i+=3;}else{weeks.append(el("span","week",weekLabel(i)));}}head.append(weeks);grid.append(head);
 for(const team of teams){
  const list=entries.filter(x=>x[0]===team).sort((a,b)=>a[2]-b[2]||a[3]-b[3]);
  // Assign each interval to the first row whose last interval has ended.
