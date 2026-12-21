@@ -447,4 +447,4 @@ Locked:
 
 ## scaling-editorial-author-dialog
 
-Optional Embedded Component in the same metadata slot, not a Page Module or an automatic replacement. Read author-dialog.md in full before any related work; it defines release evidence, user-approved biography, exact markup, fallback and testing. Existing static author rules and the current article layout remain active outside an explicitly authorized, technically ready overlay installation.
+Embedded Component in the same metadata slot, not a Page Module. Required for new Magazine articles with confirmed Inga or Julia authorship; do not retrofit unrelated article edits. Read author-dialog.md in full before any related work; it defines release evidence, user-approved biography, exact markup, fallback and testing. The static team byline and existing article layout are unchanged.
