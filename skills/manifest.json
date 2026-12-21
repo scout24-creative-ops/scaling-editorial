@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-03",
+  "snapshot_date": "2026-12-21",
   "skills": {
     "scaling-editorial-article-writer": {
       "requires_skills": [
@@ -183,8 +183,8 @@
       "requires_skills": [],
       "files": {
         "SKILL.md": {
-          "sha256": "356bd55fb3a12bcdecf67b0034a5fde2723f2321c7629d6690f393c30939359a",
-          "bytes": 23069,
+          "sha256": "72d6ab3abd6195f1232f96e45b36aab53afcfbbeafece793115b027e7c55bc76",
+          "bytes": 23108,
           "mode": "100644"
         },
         "agents/openai.yaml": {
@@ -203,8 +203,8 @@
           "mode": "100644"
         },
         "references/author-dialog.md": {
-          "sha256": "82dd5ac1473333ac78d7f0ddf5a29f62246446cf088d25d848ceeb0cfee80ef7",
-          "bytes": 11497,
+          "sha256": "e39d4fcf93c56f4b4f72f20aa01f373ed5f58a85494f45a82d84c25ed95eb5c3",
+          "bytes": 11929,
           "mode": "100644"
         },
         "references/component-library.html": {
@@ -218,8 +218,8 @@
           "mode": "100644"
         },
         "references/editorial-policy.md": {
-          "sha256": "3e6ff033fcce5f47332a2e5bfa6e9eaa90ec4ecbb668485afd45faab466d57ae",
-          "bytes": 65364,
+          "sha256": "b8e6b319af4a08429ffe97a835d04a0a60729915a4dd76b662ad222212326fd9",
+          "bytes": 65362,
           "mode": "100644"
         },
         "references/execution-modes.md": {
@@ -238,13 +238,13 @@
           "mode": "100644"
         },
         "references/magazine-draft-gate.md": {
-          "sha256": "e37cdb1ff846c6f0a44eb81e91717ea3fb653bc8d02f282800f10704666c1512",
-          "bytes": 6179,
+          "sha256": "e1989614c8f599aa268d486db7e485ba8785e1800da9c69a5cd089c3a244f796",
+          "bytes": 6703,
           "mode": "100644"
         },
         "references/news-selection.md": {
-          "sha256": "1a2bf098fd545dd8b8914ecbb17fca0ab12ed6aef00334d63df9f9a9be148f8c",
-          "bytes": 11575,
+          "sha256": "057653a5034b51942ab526134a7a7de33a13d8cc37842c799533d1383d660961",
+          "bytes": 14306,
           "mode": "100644"
         },
         "references/portal-config.json": {
@@ -253,8 +253,8 @@
           "mode": "100644"
         },
         "references/portal-ux.md": {
-          "sha256": "76e78b7537de3647d766d071d0f1f81bcf1133f5d1ffeaceb30e3c2c71220958",
-          "bytes": 30786,
+          "sha256": "d29c5464dd597c7a6d29db9e65db93494482375298aa98579244a2e3043ed1e0",
+          "bytes": 30826,
           "mode": "100644"
         },
         "references/publisher-contract.md": {
@@ -300,6 +300,11 @@
         "scripts/check_magazine_launch.py": {
           "sha256": "c594481db33e8e0989a9ee4e3fa6c55d3a2d902cdc19a87b568bcb07b44cb6a5",
           "bytes": 10742,
+          "mode": "100644"
+        },
+        "scripts/check_news_order.py": {
+          "sha256": "a463e3b7549eabe00aea3a9be17383542a057034f265ad6f9a1cd7f08be08760",
+          "bytes": 7515,
           "mode": "100644"
         },
         "scripts/check_source_links.py": {

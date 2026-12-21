@@ -1,6 +1,6 @@
 # Autoren-Overlay – aktueller Magazinstandard
 
-Stand: 20.11.2026. **Der Rollout auf alle acht erfassten Magazinartikel ist ausdrücklich beauftragt und umgesetzt.** Für neue Magazinartikel gilt dieser Overlay-Standard bei Auswahl von Inga oder Julia. ImmoScout24 Redaktion nutzt stattdessen die statische Team-Autorenzeile aus der Komponentenbibliothek, ohne Porträt, Button, Dialog oder Profil-Link. Bestehende Overlays bei Teiländerungen erhalten. Keine Veröffentlichung und keine Migration anderer Sites.
+Aktuelle Linkregel: 21.12.2026. Historischer Rollout: 20.11.2026. **Der Rollout auf alle acht erfassten Magazinartikel ist ausdrücklich beauftragt und umgesetzt.** Für neue Magazinartikel gilt dieser Overlay-Standard bei Auswahl von Inga oder Julia. ImmoScout24 Redaktion nutzt stattdessen die statische Team-Autorenzeile aus der Komponentenbibliothek, ohne Porträt, Button, Dialog oder Profil-Link. Bestehende Overlays bei Teiländerungen erhalten. Keine Veröffentlichung und keine Migration anderer Sites.
 
 ## Einsatz und Voraussetzungen
 
@@ -13,11 +13,11 @@ Vor dem ersten CMS-Einbau müssen alle Voraussetzungen nachgewiesen sein:
 3. Eine vom Nutzer bestätigte Kurzvorstellung liegt für genau diese Autorin vor. Fehlt sie, gezielt nach dem Text fragen. Keine Biografie aus Namen, Artikeltexten oder externen Profilen ableiten, keine Recherche starten und keine persönlichen Angaben erfinden. Ein bereits bestätigter gespeicherter Text muss bei Folgeaufträgen nicht neu erfragt werden.
 4. Der konkrete Auftrag bezeichnet das einzelne CMS-Ziel eindeutig. Zunächst nur eine ausdrücklich beauftragte Testseite anpassen, vollständig zurücklesen und auf Desktop und schmalem Display prüfen. Weitere Artikel erst nach gesondertem Rolloutauftrag. Vorher bestehende ID, Site, Slug, Autorinnenzuordnung, Datum, Lesezeit und den gesamten restlichen Inhalt erhalten.
 
-Fehlt die zentrale Technik, die technische oder visuelle Prüfung oder die Kurzvorstellung, den genauen offenen Punkt nennen. Kein per-Page-JavaScript, Script-Tag, Inline-Eventhandler, Runtime-Loader, eigene Style-Datei oder improvisierter CSS-Dialog als Ersatz. Bei normalen Artikeleinbauten ohne Overlay-Auftrag bleibt der bestehende Autorenstandard benutzbar.
+Fehlt die zentrale Technik, die technische oder visuelle Prüfung oder die Kurzvorstellung, den genauen offenen Punkt nennen. Kein per-Page-JavaScript, Script-Tag, Inline-Eventhandler, Runtime-Loader, eigene Style-Datei oder improvisierter CSS-Dialog als Ersatz. Bei einem neuen Magazinartikel mit Inga oder Julia ist ein unvollständiges Overlay kein Ersatz. Vor dem Schreiben anhalten und den fehlenden Punkt melden.
 
 ## Kanonischer Vertrag
 
-Den vollständigen Block aus component-library.html lesen. Zulässige Ersetzungen: bestätigter Name, Rolle, Portrait/Alttext, freigegebene Kurzvorstellung als sicherer Klartext, vorhandene Artikelmetadaten sowie konsistent eindeutige IDs. Zusätzlich zur vollständigen Beschreibung den bestätigten LinkedIn-Link als normalen Textlink „LinkedIn-Profil ansehen“ in einem Absatz mit der vorhandenen Klasse lpb-editorial-author-dialog__bio vor die Schließen-Aktionen setzen. target="_blank" und rel="noopener noreferrer" verwenden. Keine zweite Schaltfläche und keine erfundenen Profile. Der Beschreibungsabsatz mit data-lpb-author-bio bleibt erhalten. `data-lpb-author-bio-status="review-pending"` gehört zur Gestaltungsvorlage und zum ausdrücklich beauftragten einzelnen eNoVA-Funktionstest; dort steht ausschließlich „Die Kurzvorstellung folgt. Dieses Overlay ist ein Funktionstest.“. Für regulären Einsatz durch `approved` mit tatsächlich bestätigtem Text ersetzen. Das Attribut allein beweist keine Freigabe. Beispieltext und offene Datums-/Lesezeitwerte niemals über echte Artikeldaten kopieren.
+Den vollständigen Block aus component-library.html lesen. Zulässige Ersetzungen: bestätigter Name, Rolle, Portrait/Alttext, freigegebene Kurzvorstellung als sicherer Klartext, vorhandene Artikelmetadaten sowie konsistent eindeutige IDs. Vor die Schließen-Aktionen genau zwei normale Textlinks in der bestehenden Bio-Formatierung setzen: „Mehr zu {Name}“ zum registrierten ImmoScout24-Profil und „LinkedIn-Profil ansehen“ zum registrierten LinkedIn-Profil. Beide Ziele aus der Zuordnung unten für die bestätigte Autorin verwenden; keine Profile erraten und keinen Link außerhalb des Dialogs als Ersatz zählen. target="_blank" und rel="noopener noreferrer" verwenden. Keine zusätzliche Schaltfläche. Der Beschreibungsabsatz mit data-lpb-author-bio bleibt erhalten. `data-lpb-author-bio-status="review-pending"` gehört zur Gestaltungsvorlage und zum ausdrücklich beauftragten einzelnen eNoVA-Funktionstest; dort steht ausschließlich „Die Kurzvorstellung folgt. Dieses Overlay ist ein Funktionstest.“. Für regulären Einsatz durch `approved` mit tatsächlich bestätigtem Text ersetzen. Das Attribut allein beweist keine Freigabe. Beispieltext und offene Datums-/Lesezeitwerte niemals über echte Artikeldaten kopieren.
 
 - Root: `.lpb-editorial-author[data-lpb-component="scaling-editorial-author-dialog"]`; registrierte author-id und assigned-Status erhalten.
 - Statischer Name `[data-lpb-author-static]` ist initial sichtbar. Namensbutton `[data-lpb-author-open]` und `dialog[data-lpb-author-dialog]` sind initial hidden.
@@ -52,7 +52,8 @@ Dominik hat am 20.11.2026 nach Abnahme beider Autorinnen-Tests den Rollout auf a
     "role": "Freie Autorin",
     "portrait": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/c2e67242abf8f7858ad7ee881a9abbf7_scaling-editorial-portraet-inga-ervig-v02.webp",
     "bio": "Als Redakteurin für verschiedene Bauherren- und Haustechnikmagazine hat sich Inga Ervig mehr als zehn Jahre lang mit Themen rund um die energetische Modernisierung, Heiztechnologien und nachhaltiges Sanieren beschäftigt. Die studierte Germanistin und Kulturmanagerin hat ein Faible für historische Altbauten. Inga arbeitet als selbstständige Content Marketing Managerin und übersetzt gerne Bau-Fachchinesisch in verständliche und unterhaltsame Artikel.",
-    "profile": "https://www.linkedin.com/in/inga-ervig/"
+    "scoutProfile": "https://www.immobilienscout24.de/wissen/immoscout24-redaktion/inga-ervig.html",
+    "linkedIn": "https://www.linkedin.com/in/inga-ervig/"
   },
   {
     "id": "julia-walter",
@@ -60,7 +61,8 @@ Dominik hat am 20.11.2026 nach Abnahme beider Autorinnen-Tests den Rollout auf a
     "role": "Freie Autorin",
     "portrait": "https://www.static-immobilienscout24.de/statpic/scaling-editorial/460d851cbbd183a405ec8785a4dfd928_scaling-editorial-portraet-julia-walter-v02.webp",
     "bio": "Julia Walter arbeitet seit 2019 hauptberuflich als Copywriterin. Wohnen, Einrichten und Lifestyle begleiten sie dabei seit vielen Jahren. Als Content Expertin war sie unter anderem für zwei Heimwerker-Plattformen und eine App für 360°-Immobilienbesichtigungen tätig. Ihr Schwerpunkt liegt darauf, komplexe Zusammenhänge verständlich zu erklären und die inneren Fragen aufzugreifen, die Menschen bei wichtigen Entscheidungen rund um Immobilienkauf, -verkauf und Mietsuche beschäftigen. Für ImmoScout24 ordnet sie Entwicklungen auf dem Immobilienmarkt ein. Sie erklärt leicht und verständlich, was höhere Zinsen, neue Bauzahlen oder geplante Reformen für Wohnungssuchende und Eigentümer bedeuten.",
-    "profile": "https://www.linkedin.com/in/julia-walter2/"
+    "scoutProfile": "https://www.immobilienscout24.de/wissen/immoscout24-redaktion/julia-walter.html",
+    "linkedIn": "https://www.linkedin.com/in/julia-walter2/"
   }
 ]
 ```
